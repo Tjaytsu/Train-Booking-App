@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Ticketing App</title>
+
+    <!-- THIS IS THE BOOTSTRAP main css linking here-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- BOOTSTRAP main CSS ends here -->
+
+
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+
+    <!-- <link rel="stylesheet" href="fontawesome.css"> -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark bg-opacity-75 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                Rail<span class="text-warning">Go</span> <span class="fs-5 fw-light text-white-50"><strong
+                        id="strong">Transit</strong></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto ms-5 mb-2 mb-lg-0 gap-3">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <ul class="navbar-nav ms-5">
+                    <li class="nav-item"><a class="nav-link" href="#"><i class="fa-regular fa-user me-1"></i>Sign
+                            Up</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#"><i
+                                class="fa-solid fa-arrow-right-to-bracket me-1"></i>Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="overlay d-flex align-items-center justify-content-center text-center text-white"
+        style="min-height: 100vh; padding-top: 80px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-2 fw-bold mb-3">Fast Track Your Journey.</h1>
+                    <p class="lead text-white-50 mb-4 fs-4">
+                        Skip the station queues. Book your commuter and intercity train tickets securely in less
+                        than 60 seconds.
+                    </p>
+                    <hr class="w-25 my-4 border-white opacity-50 mx-auto">
+
+                    <button class="btn btn-warning btn-lg fw-bold px-5 py-3 shadow" data-bs-toggle="modal"
+                        data-bs-target="#ticketRegistrationModal">
+                        <i class="fa-solid fa-ticket me-2"></i>Book Passenger Ticket Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade text-dark" id="ticketRegistrationModal" tabindex="-1" aria-labelledby="modalTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+
+                <div class="modal-header bg-dark text-white rounded-top-4 p-4 flex-column align-items-start">
+                    <div class="d-flex justify-content-between w-100 align-items-center mb-3">
+                        <h5 class="modal-title fw-bold" id="modalTitle">
+                            <i class="fa-solid fa-file-invoice me-2 text-warning"></i>Passenger Booking & Secure
+                            Checkout
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                    </div>
+
+                    <ul class="nav nav-tabs border-0 w-100" id="bookingTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active text-white border-0 fw-bold px-3 pb-2 small"
+                                id="passenger-tab" data-bs-toggle="tab" data-bs-target="#passenger-pane" type="button"
+                                role="tab" aria-controls="passenger-pane" aria-selected="true">
+                                1. Passenger Info
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-white border-0 fw-bold px-3 pb-2 small" id="payment-tab"
+                                data-bs-toggle="tab" data-bs-target="#payment-pane" type="button" role="tab"
+                                aria-controls="payment-pane" aria-selected="false">
+                                2. Payment Gateway
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <form id="ticketForm">
+                    <div class="modal-body p-4 bg-light">
+
+                        <div class="tab-content" id="bookingTabsContent">
+
+                            <div class="tab-pane fade show active" id="passenger-pane" role="tabpanel"
+                                aria-labelledby="passenger-tab" tabindex="0">
+                                <p class="text-muted small mb-3 border-bottom pb-2">Step 1: Fill out your routing
+                                    information and individual traveler details.</p>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Reservation
+                                            Quota</label>
+                                        <select class="form-select" id="quota" required>
+                                            <option value="" disabled selected>Choose quota...</option>
+                                            <option value="General">General Quota</option>
+                                            <option value="Ladies">Ladies Quota</option>
+                                            <option value="Premium">Premium Tatkal</option>
+                                            <option value="Senior">Senior Citizen</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Train Name or
+                                            Number</label>
+                                        <select class="form-select" id="trainDetails" required>
+                                            <option value="" disabled selected>Select route train...</option>
+                                            <option value="RG-01">RailGo Express (01942)</option>
+                                            <option value="CC-22">Coastal Commuter (22810)</option>
+                                            <option value="IC-11">InterCity Bullet (11045)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Journey
+                                            From</label>
+                                        <input type="text" class="form-control" id="journeyFrom"
+                                            placeholder="Departure Station" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Journey
+                                            To</label>
+                                        <input type="text" class="form-control" id="journeyTo"
+                                            placeholder="Destination Station" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Departure
+                                            Date</label>
+                                        <input type="date" class="form-control" id="journeyDate" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Passenger
+                                            Name</label>
+                                        <input type="text" class="form-control" id="passengerName"
+                                            placeholder="Full Name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Date of Birth</label>
+                                        <input type="date" class="form-control" id="passengerDOB" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Sex /
+                                            Gender</label>
+                                        <select class="form-select" id="passengerSex" required>
+                                            <option value="" disabled selected>Select gender...</option>
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Phone
+                                            Number</label>
+                                        <input type="tel" class="form-control" id="phoneNumber"
+                                            placeholder="Contact Line" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Passenger
+                                            Address</label>
+                                        <input type="text" class="form-control" id="passengerAddress"
+                                            placeholder="Street Address" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Next of Kin
+                                            Name</label>
+                                        <input type="text" class="form-control" id="kinName"
+                                            placeholder="Emergency Contact" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold small text-secondary">Next of Kin
+                                            Phone</label>
+                                        <input type="tel" class="form-control" id="kinNumber"
+                                            placeholder="Emergency Phone" required>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-end">
+                                    <button type="button" class="btn btn-primary px-4 fw-bold"
+                                        onclick="document.getElementById('payment-tab').click();">Proceed to Payment
+                                        →</button>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="payment-pane" role="tabpanel" aria-labelledby="payment-tab"
+                                tabindex="0">
+                                <p class="text-muted small mb-3 border-bottom pb-2">Step 2: Enter bank card details.
+                                    All simulated data processing executes securely via backend tokens.</p>
+
+                                <div class="bg-white p-3 rounded-3 border mb-4 shadow-sm max-w-md mx-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="fw-bold text-dark"><i
+                                                class="fa-solid fa-credit-card me-2 text-primary"></i>Credit/Debit
+                                            Card</span>
+                                        <div class="text-muted small">💳 Visa / Mastercard</div>
+                                    </div>
+
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-secondary">Bank
+                                                Name</label>
+                                            <input type="text" class="form-control" id="bankName"
+                                                placeholder="e.g. Zenith Bank, GTBank" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold small text-secondary">Card
+                                                Number</label>
+                                            <input type="text" class="form-control font-monospace" id="cardNumber"
+                                                placeholder="0000 0000 0000 0000" maxlength="19" required>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-secondary">Expiry
+                                                Date</label>
+                                            <input type="text" class="form-control placeholder-monospace"
+                                                id="cardExpiry" placeholder="MM/YY" maxlength="5" required>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold small text-secondary">CVC /
+                                                CVV</label>
+                                            <input type="password" class="form-control font-monospace" id="cardCvc"
+                                                placeholder="123" maxlength="3" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" class="btn btn-outline-secondary px-4"
+                                        onclick="document.getElementById('passenger-tab').click();">← Back</button>
+                                    <button type="submit" class="btn btn-success px-5 fw-bold shadow-sm">Authorize &
+                                        Generate Ticket</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ticketResult"
+                            class="mt-4 p-3 bg-success bg-opacity-10 border border-success rounded-3 d-none">
+                            <h6 class="fw-bold text-success mb-1">🎉 Transaction Authorized & Ticket Issued!</h6>
+                            <p class="small text-muted mb-2">The layout values have been verified. Your random
+                                ticketing pass code is:</p>
+                            <div class="bg-dark p-3 rounded text-center font-monospace fs-3 fw-bold tracking-wider text-warning"
+                                id="ticketCodeDisplay">
+                                --
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- THIS IS THE BOOTSTRAP javascript linking here-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <!-- BOOTSTRAP Javascript ending here-->
+
+
+    <!-- /MAIN JS -->
+    <script src="main.js"></script>
+
+</body>
+
+</html>
