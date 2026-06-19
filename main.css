@@ -1,5 +1,7 @@
 body {
-    background: url("/Users/olatunjimuyiwa/Desktop/RDI_FRONTEND/Assignment5/Train Ticketing App/image3.jpg")center;
+    /* background: url("/Users/olatunjimuyiwa/Desktop/RDI_FRONTEND/Assignment5/Train Ticketing App/image3.jpg")center; */
+    /* Needs to comment because its not showing up on the deployed environment as this will reference absolute path and not Relative path */
+    background: url("./image3.jpg") center;
     min-height: 100vh;
     background-size: cover;
     background-position: center;
